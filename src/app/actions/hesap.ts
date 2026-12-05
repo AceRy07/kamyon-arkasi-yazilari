@@ -24,6 +24,7 @@ function hataCevir(m: string) {
   if (/password should be at least|weak/i.test(m)) return "Şifre en az 8 karakter olmalı, harf ve rakam içermeli.";
   if (/rate limit|too many|security purposes/i.test(m)) return "Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar dene.";
   if (/same password|different from the old/i.test(m)) return "Yeni şifre eskisinden farklı olmalı.";
+  if (/sending|not authorized|smtp/i.test(m)) return "Doğrulama e-postası şu an gönderilemedi. Biraz sonra tekrar dene.";
   return "Bir şeyler ters gitti, tekrar dene.";
 }
 
