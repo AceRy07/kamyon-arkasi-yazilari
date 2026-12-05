@@ -140,7 +140,7 @@ export default function Lightbox({ src, alt, onClose }: { src: string; alt: stri
     "flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full border-2 border-krem/40 bg-asfalt/80 px-3 text-lg font-bold text-krem hover:border-yol hover:text-yol";
 
   return createPortal(
-    <div ref={kutu} role="dialog" aria-modal="true" aria-label={`Fotoğraf: ${alt}`} className="fixed inset-0 z-[100] flex flex-col bg-black/95">
+    <div ref={kutu} role="dialog" aria-modal="true" aria-label={`Fotoğraf: ${alt}`} className="fixed inset-0 z-[100] flex flex-col bg-black">
       <div className="flex items-center justify-between gap-3 p-3">
         <div className="flex items-center gap-2">
           <button type="button" className={btn} onClick={() => olcekle(d.s / 1.5)} aria-label="Uzaklaştır">−</button>
