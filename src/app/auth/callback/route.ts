@@ -16,10 +16,17 @@ export async function GET(req: NextRequest) {
   const tokenHash = url.searchParams.get("token_hash");
   const type = url.searchParams.get("type") as EmailOtpType | null;
 
-  let hata = true;
-  if (code) hata = Boolean((await sb.auth.exchangeCodeForSession(code)).error);
-  else if (tokenHash && type) hata = Boolean((await sb.auth.verifyOtp({ token_hash: tokenHash, type })).error);
-
-  const hedef = hata ? "/giris?hata=baglanti" : type === "recovery" ? "/sifre-yenile" : sonra;
+  let hedef: string;
+  if (code) {
+    // Supabase e-postayı bu adrese yönlendirmeden önce doğrular. Kod takası başarısızsa bağlantı
+    // büyük olasılıkla kaydın yapıldığı tarayıcıdan farklı bir yerde açılmıştır (ör. mail telefonda).
+    const { error } = await sb.auth.exchangeCodeForSession(code);
+    hedef = !error ? sonra : sonra === "/sifre-yenile" ? "/giris?hata=sifre-cihaz" : "/giris?dogrulandi=1";
+  } else if (tokenHash && type) {
+    const { error } = await sb.auth.verifyOtp({ token_hash: tokenHash, type });
+    hedef = error ? "/giris?hata=baglanti" : type === "recovery" ? "/sifre-yenile" : sonra;
+  } else {
+    hedef = "/giris?hata=baglanti";
+  }
   return NextResponse.redirect(new URL(hedef, url));
 }
