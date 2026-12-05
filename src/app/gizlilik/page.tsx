@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "Gizlilik ve KVKK — Kamyon Arkası Yazıları" };
 
 const bolumler = [
-  ["Hangi verileri alıyoruz?", "Yazı gönderirken yüklediğin fotoğrafı, yazıyı, kategoriyi, görüldüğü yeri ve isteğe bağlı olarak verdiğin adı işleriz. Hesap açmanı istemiyoruz; e-posta adresi toplamıyoruz."],
+  ["Hangi verileri alıyoruz?", "Hesap açarken e-posta adresini, kullanıcı adını ve şifreni (şifrelenmiş olarak) alırız. Yazı gönderirken yüklediğin fotoğrafı, yazıyı, kategoriyi, görüldüğü yeri ve sayfada görünecek adı; ayrıca yaptığın yorumları, beğenileri ve favorilerini işleriz."],
+  ["Neden işliyoruz?", "Hesabını oluşturmak ve doğrulamak, gönderilerini yayımlamak, yorum ve beğeni özelliklerini sunmak, spam ve kötüye kullanımı önlemek için. E-posta adresin herkese açık gösterilmez; yalnızca hesap doğrulama ve şifre sıfırlama e-postaları için kullanılır. Pazarlama e-postası göndermeyiz."],
+  ["Nerede saklanıyor?", "Veriler, hizmet aldığımız bulut veritabanı ve dosya depolama sağlayıcısında (Supabase) saklanır. Sağlayıcının sunucuları yurt dışında olabilir; hesap açarken bu aktarıma açık rıza vermiş olursun."],
   ["Plaka ve yüzler", "Fotoğraflarda görünebilecek plaka ve yüzler kişisel veri sayılabilir. Bu nedenle gönderiler yayımlanmadan önce incelenir; plaka ve yüzler gizlenir ya da gönderi yayımlanmaz."],
   ["Fotoğraf hakları", "Yalnızca kendi çektiğin fotoğrafları gönder. Gönderirken, fotoğrafın sitede yayımlanmasına izin vermiş olursun. Kaldırılmasını istediğin bir içerik için iletişim adresine yazabilirsin."],
-  ["Çerezler", "Yalnızca işlevsel iki çerez kullanıyoruz: aynı yazıyı birden çok kez beğenmeni önlemek için bir beğeni çerezi ve yönetici girişi için bir oturum çerezi. Reklam ya da takip çerezi yok."],
-  ["Haklarınız", "6698 sayılı KVKK kapsamında verilerinin silinmesini veya düzeltilmesini talep edebilirsin. Taleplerini [İLETİŞİM E-POSTASI] adresine iletebilirsin."],
+  ["Yorumlar", "Yorumların kullanıcı adınla birlikte herkese açık görünür. Hakaret, nefret söylemi veya kişisel bilgi içeren yorumlar kaldırılır, tekrarlayan ihlallerde hesap kısıtlanır."],
+  ["Çerezler", "Yalnızca oturumunu açık tutmak için gerekli işlevsel çerezler kullanılır. Reklam ya da takip çerezi yok."],
+  ["Haklarınız", "6698 sayılı KVKK kapsamında verilerine erişme, düzeltilmesini veya hesabının ve verilerinin silinmesini talep etme hakkın var. Taleplerini [İLETİŞİM E-POSTASI] adresine iletebilirsin."],
 ];
 
 export default function Gizlilik() {

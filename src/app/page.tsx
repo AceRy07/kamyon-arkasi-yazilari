@@ -1,9 +1,9 @@
 import Link from "next/link";
 import PostCard from "@/components/PostCard";
 import TruckIllustration from "@/components/TruckIllustration";
-import { KATEGORILER, YAZILAR } from "@/lib/posts";
-
-const kucuk = (s: string) => s.toLocaleLowerCase("tr-TR");
+import { KATEGORILER } from "@/lib/posts";
+import { kullaniciEtkilesimleri, yazilariListele } from "@/lib/data/posts";
+import { oturum } from "@/lib/auth";
 
 const adimlar = [
   { no: "01", baslik: "Gör", metin: "Yolda ilgini çeken bir kamyon arkası yazısı gördüğünde aklında tut." },
@@ -16,11 +16,8 @@ const chip = "inline-flex min-h-11 items-center rounded-full border-2 border-asf
 export default async function Home({ searchParams }: { searchParams: Promise<{ kategori?: string; q?: string }> }) {
   const { kategori, q } = await searchParams;
   const aranan = q?.trim() ?? "";
-  const liste = YAZILAR.filter(
-    (y) =>
-      (!kategori || y.kategori === kategori) &&
-      (!aranan || kucuk(`${y.baslik} ${y.konum ?? ""}`).includes(kucuk(aranan))),
-  );
+  const [liste, kullanici] = await Promise.all([yazilariListele({ kategori, q: aranan }), oturum()]);
+  const { begenilen, favori } = await kullaniciEtkilesimleri(kullanici?.id, liste.map((y) => y.id));
 
   return (
     <main>
@@ -76,7 +73,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ k
 
           {liste.length ? (
             <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {liste.map((y) => <PostCard key={y.id} yazi={y} />)}
+              {liste.map((y) => <PostCard key={y.id} yazi={y} begenildi={begenilen.has(y.id)} favori={favori.has(y.id)} />)}
             </div>
           ) : (
             <p className="mt-10 text-lg text-gri">Bu aramayla eşleşen yazı bulunamadı.</p>
